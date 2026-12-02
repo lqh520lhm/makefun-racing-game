@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchback GP — 山道回环</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d3a1d; font-family: "Arial Black", Arial, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #hud { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+  .panel { position: absolute; background: rgba(0,0,0,0.55); border-radius: 10px; padding: 10px 16px; }
+  #hud-lap { top: 14px; left: 14px; font-size: 30px; letter-spacing: 1px; }
+  #hud-time { top: 64px; left: 14px; font-size: 17px; padding: 6px 12px; }
+  #hud-best { top: 104px; left: 14px; font-size: 14px; padding: 5px 12px; color: #cfe8cf; }
+  #hud-pos { top: 14px; right: 14px; font-size: 34px; padding: 8px 18px; background: #b3261e; }
+  #hud-speedbox { bottom: 16px; right: 16px; text-align: right; padding: 8px 16px 10px; }
+  #hud-speed { font-size: 52px; line-height: 1; }
+  #hud-speedbox .unit { font-size: 15px; color: #ffd60a; }
+  #hud-map { position: absolute; bottom: 16px; left: 16px; border: 2px solid rgba(255,255,255,0.6); border-radius: 8px; background: rgba(0,0,0,0.45); }
+  #hud-msg { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: 44px; color: #ffd60a; text-shadow: 0 3px 0 #111; display: none; white-space: nowrap; }
+  #title { position: fixed; inset: 0; display: none; cursor: pointer; background: rgba(0,0,0,0.45); color: #fff; text-align: center; padding-top: 22vh; }
+  #title h1 { font-size: 64px; margin: 0; color: #ffd60a; text-shadow: 0 4px 0 #111; letter-spacing: 2px; }
+  #title h2 { font-size: 26px; margin: 10px 0 0; font-weight: normal; }
+  #title p { font-size: 18px; margin-top: 34px; color: #e8e8e8; }
+  #title .keys { font-size: 15px; color: #bbb; margin-top: 12px; }
+  #results { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; background: rgba(8,10,8,0.92); color: #fff; border: 3px solid #ffd60a; border-radius: 14px; padding: 22px 30px; min-width: 520px; }
+  #results h2 { margin: 0 0 12px; color: #ffd60a; font-size: 28px; text-align: center; }
+  #results table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  #results td, #results th { padding: 6px 10px; text-align: left; }
+  #results th { color: #aaa; font-size: 14px; }
+  #results tr.me td { color: #ffd60a; }
+  #results .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  #results p { text-align: center; color: #bbb; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Switchback GP: a top-down 2D mountain racing game. Drive with arrow keys or WASD, Space to drift, 3 laps against 5 rivals."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="hud">
+  <div class="panel" id="hud-lap">LAP 1/3</div>
+  <div class="panel" id="hud-time">00:00.000</div>
+  <div class="panel" id="hud-best">BEST --:--.---</div>
+  <div class="panel" id="hud-pos">P6/6</div>
+  <div class="panel" id="hud-speedbox"><span id="hud-speed">0</span><br><span class="unit">km/h</span></div>
+  <canvas id="hud-map" width="220" height="150"></canvas>
+  <div id="hud-msg"></div>
+</div>
+<div id="title">
+  <h1>SWITCHBACK GP</h1>
+  <h2>山道回环 · 6 cars · 3 laps · 2 hairpins</h2>
+  <p>Click or press Enter to race</p>
+  <p class="keys">Arrows / WASD drive &nbsp;·&nbsp; Space drift &nbsp;·&nbsp; P pause &nbsp;·&nbsp; R restart</p>
+</div>
+<div id="results"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
